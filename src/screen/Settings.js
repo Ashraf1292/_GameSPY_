@@ -1,4 +1,3 @@
-// Settings.js
 import React from 'react';
 import { View, Text } from 'react-native';
 import styled from 'styled-components/native';
@@ -27,6 +26,7 @@ const SettingItem = styled.View`
 const SettingLabel = styled.Text`
   font-size: 18px;
   font-weight: bold;
+  color: #000;
 `;
 
 const SettingValue = styled.Text`

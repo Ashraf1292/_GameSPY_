@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import {PencilIcon, CameraIcon } from 'react-native-heroicons/outline';
-import { ArrowLeftStartOnRectangleIcon} from 'react-native-heroicons/solid';
+import { PencilIcon, CameraIcon } from 'react-native-heroicons/outline';
+import { ArrowLeftStartOnRectangleIcon } from 'react-native-heroicons/solid';
 import { launchImageLibrary } from 'react-native-image-picker';
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
@@ -14,6 +14,7 @@ const Profile = () => {
     const [userEmail, setUserEmail] = useState('');
     const [dateOfBirth, setDateOfBirth] = useState(null); 
     const [profilePic, setProfilePic] = useState('');
+    const [selectedConsole, setSelectedConsole] = useState('');
 
     useEffect(() => {
         const fetchUserData = async () => {
@@ -22,16 +23,15 @@ const Profile = () => {
                 setUserName(user.displayName || '');
                 setUserEmail(user.email || '');
     
-               
                 const userData = await firestore()
                     .collection('users')
                     .doc(user.uid)
                     .get();
                 const userDataObj = userData.data();
                 if (userDataObj) {
-                    
                     setProfilePic(userDataObj.profilePicture || '');
                     setUserName(userDataObj.username || ''); 
+                    setSelectedConsole(userDataObj.console || ''); 
                     
                     if (userDataObj.dateOfBirth) {
                         const dob = userDataObj.dateOfBirth.toDate();
@@ -44,7 +44,6 @@ const Profile = () => {
     
         fetchUserData();
     }, []);
-    
 
     const goBack = () => {
         navigation.goBack();
@@ -64,17 +63,14 @@ const Profile = () => {
                     const uid = user.uid;
                     const imageUri = selectedImage.uri;
     
-                    
                     const imageName = `profile_picture_${uid}`;
                     const storageRef = storage().ref(`profile_pictures/${imageName}`);
                     try {
                         await storageRef.putFile(imageUri);
                         console.log('Image uploaded to Firebase Storage');
     
-                       
                         const imageUrl = await storageRef.getDownloadURL();
     
-                       
                         await firestore()
                             .collection('users')
                             .doc(uid)
@@ -88,7 +84,6 @@ const Profile = () => {
                     }
                 }
             } else {
-                
                 console.error('Invalid image response:', response);
             }
         });
@@ -109,17 +104,16 @@ const Profile = () => {
 
     return (
         <View style={{ flex: 1, backgroundColor: 'white' }}>
-           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal: 16, marginTop: 8 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginHorizontal: 16, marginTop: 8 }}>
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
                     <Text style={{ color: 'black', fontSize: 24, fontFamily: 'OCR A Extended Regular' }}>
                         Profile
                     </Text>
                 </View>
-                 <TouchableOpacity onPress={goToEditProfile} style={{ position: 'absolute', right: -10, top: 6 }}>
-                   <PencilIcon size={28} strokeWidth={2} color="black" />
-                 </TouchableOpacity>
-                </View>
-
+                <TouchableOpacity onPress={goToEditProfile} style={{ position: 'absolute', right: -10, top: 6 }}>
+                    <PencilIcon size={28} strokeWidth={2} color="black" />
+                </TouchableOpacity>
+            </View>
 
             <View style={{ alignItems: 'center', marginTop: 20 }}>
                 <Image source={{ uri: profilePic }} style={{ width: 120, height: 120, borderRadius: 60 }} />
@@ -132,6 +126,11 @@ const Profile = () => {
                 {dateOfBirth && (
                     <Text style={{ color: 'gray', fontSize: 16, marginTop: 5 }}>
                         Date of Birth: {dateOfBirth.toDateString()} 
+                    </Text>
+                )}
+                {selectedConsole && (
+                    <Text style={{ color: 'gray', fontSize: 16, marginTop: 5 }}>
+                        Favourite Console: {selectedConsole} 
                     </Text>
                 )}
             </View>
@@ -157,13 +156,11 @@ const Profile = () => {
                 <CameraIcon size={30} strokeWidth={2} color="white" />
             </TouchableOpacity>
             <TouchableOpacity onPress={handleSignOut} style={{ position: 'absolute', left: 16, top: 12 }}>
-             <ArrowLeftStartOnRectangleIcon
-            style={{ color: 'black'}}
-          />
+                <ArrowLeftStartOnRectangleIcon style={{ color: 'black'}} />
             </TouchableOpacity>
             <Text style={{ position: 'absolute', left: 16, top: 40, color: 'black', fontSize: 14 }}>Logout</Text>
         </View>
     );
 };
 
-export default Profile;
+export default Profile

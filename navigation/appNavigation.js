@@ -15,6 +15,7 @@ import { View } from 'react-native';
 import Game from '../src/screen/Game';
 import GamePage from '../src/screen/GamePage';
 import EmailVerificationScreen from '../src/screen/EmailVerificationScreen';
+import EditProfile from '../src/screen/EditProfile';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -67,6 +68,7 @@ export default function AppNavigation() {
         <Stack.Screen name="Home" options={{ headerShown: false }} component={HomeTabs} />
         <Stack.Screen name="Search" options={{ headerShown: true }} component={Search} />
         <Stack.Screen name="GamePage" options={{ headerShown: true }} component={GamePage} />
+        <Stack.Screen name="EditProfile" options={{ headerShown: true }} component={EditProfile} />
         <Stack.Screen name="EmailVerificationScreen" component={EmailVerificationScreen} />
       </Stack.Navigator>
     </NavigationContainer>
