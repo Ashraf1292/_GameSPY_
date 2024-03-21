@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "831968483727",
+    "project_id": "react-game-4c8fc",
+    "storage_bucket": "react-game-4c8fc.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:831968483727:android:3aea9740d187c3bb38d3fa",
+        "android_client_info": {
+          "package_name": "com.newapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzzdfRU1o_Qf3lhF-Z-UaSoqL0dW5I3Ac"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:831968483727:android:8b3badee68f4650338d3fa",
+        "android_client_info": {
+          "package_name": "com.reactnativeapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDzzdfRU1o_Qf3lhF-Z-UaSoqL0dW5I3Ac"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
