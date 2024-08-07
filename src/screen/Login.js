@@ -3,6 +3,7 @@ import { View, Text, TextInput, TouchableOpacity, ImageBackground, StyleSheet } 
 import { useNavigation } from '@react-navigation/native';
 import auth from '@react-native-firebase/auth';
 
+
 const Login = () => {
     const navigation = useNavigation();
     const [email, setEmail] = useState('');

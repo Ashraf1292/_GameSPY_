@@ -6,9 +6,9 @@ import Welcome from '../src/screen/Welcome';
 import Login from '../src/screen/Login';
 import Signup from '../src/screen/Signup';
 import Home from '../src/screen/Home';
-import Search from '../src/screen/SearchPage';
+import Games from '../src/screen/Games';
 import Profile from '../src/screen/Profile';
-import Settings from '../src/screen/Settings';
+import About from '../src/screen/AboutPage';
 import Rating from '../src/screen/Rating';
 import { HomeIcon, UserIcon, CogIcon, StarIcon, PuzzlePieceIcon } from 'react-native-heroicons/solid';
 import { View } from 'react-native';
@@ -16,9 +16,12 @@ import Game from '../src/screen/Game';
 import GamePage from '../src/screen/GamePage';
 import EmailVerificationScreen from '../src/screen/EmailVerificationScreen';
 import EditProfile from '../src/screen/EditProfile';
+import Post from '../src/screen/Post';
+import Country from '../src/screen/Country';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
+
 
 function HomeTabs() {
   return (
@@ -27,11 +30,11 @@ function HomeTabs() {
         tabBarIcon: ({ focused, color, size }) => {
           let iconComponent;
 
-          if (route.name === 'Home') {
+          if (route.name === 'Nexus') {
             iconComponent = focused ? <HomeIcon size={size} color={'#000'} /> : <HomeIcon size={size} color={color} />;
           } else if (route.name === 'Profile') {
             iconComponent = focused ? <UserIcon size={size} color={'#000'} /> : <UserIcon size={size} color={color} />;
-          } else if (route.name === 'Settings') {
+          } else if (route.name === 'About') {
             iconComponent = focused ? <CogIcon size={size} color={'#000'} /> : <CogIcon size={size} color={color} />;
           } else if (route.name === 'Review') {
             iconComponent = focused ? <StarIcon size={size} color={'#000'} /> : <StarIcon size={size} color={color} />;
@@ -49,9 +52,9 @@ function HomeTabs() {
         style: { backgroundColor: 'white' }, 
       }}
     >
-      <Tab.Screen name="Home" component={Home} />
+      <Tab.Screen name="Nexus" component={Home} />
       <Tab.Screen name="Profile" component={Profile} />
-      <Tab.Screen name="Settings" component={Settings} />
+      <Tab.Screen name="About" component={About} />
       <Tab.Screen name="Review" component={Rating} />
       <Tab.Screen name="Game" component={Game} />
     </Tab.Navigator>
@@ -66,10 +69,12 @@ export default function AppNavigation() {
         <Stack.Screen name="Login" options={{ headerShown: true }} component={Login} />
         <Stack.Screen name="Signup" options={{ headerShown: true }} component={Signup} />
         <Stack.Screen name="Home" options={{ headerShown: false }} component={HomeTabs} />
-        <Stack.Screen name="Search" options={{ headerShown: true }} component={Search} />
+        <Stack.Screen name="Games" options={{ headerShown: true }} component={Games} />
         <Stack.Screen name="GamePage" options={{ headerShown: true }} component={GamePage} />
         <Stack.Screen name="EditProfile" options={{ headerShown: true }} component={EditProfile} />
         <Stack.Screen name="EmailVerificationScreen" component={EmailVerificationScreen} />
+        <Stack.Screen name="Post" component={Post} />
+        <Stack.Screen name="Country" component={Country} />
       </Stack.Navigator>
     </NavigationContainer>
   );

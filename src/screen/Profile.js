@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { PencilIcon, CameraIcon } from 'react-native-heroicons/outline';
-import { ArrowLeftStartOnRectangleIcon } from 'react-native-heroicons/solid';
+import { PowerIcon } from 'react-native-heroicons/solid';
 import { launchImageLibrary } from 'react-native-image-picker';
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
@@ -15,6 +15,8 @@ const Profile = () => {
     const [dateOfBirth, setDateOfBirth] = useState(null); 
     const [profilePic, setProfilePic] = useState('');
     const [selectedConsole, setSelectedConsole] = useState('');
+    const [selectedPhone, setSelectedPhone] = useState('');
+    const [country, setCountry] = useState('');
 
     useEffect(() => {
         const fetchUserData = async () => {
@@ -31,7 +33,9 @@ const Profile = () => {
                 if (userDataObj) {
                     setProfilePic(userDataObj.profilePicture || '');
                     setUserName(userDataObj.username || ''); 
-                    setSelectedConsole(userDataObj.console || ''); 
+                    setSelectedConsole(userDataObj.console || '');
+                    setSelectedPhone(userDataObj.phone || '');  
+                    setCountry(userDataObj.country || ''); 
                     
                     if (userDataObj.dateOfBirth) {
                         const dob = userDataObj.dateOfBirth.toDate();
@@ -110,57 +114,47 @@ const Profile = () => {
                         Profile
                     </Text>
                 </View>
-                <TouchableOpacity onPress={goToEditProfile} style={{ position: 'absolute', right: -10, top: 6 }}>
-                    <PencilIcon size={28} strokeWidth={2} color="black" />
+                <TouchableOpacity onPress={goToEditProfile} style={{ position: 'absolute', right: -10, top: 8 }}>
+                    <PencilIcon size={26} strokeWidth={2} color="black" />
                 </TouchableOpacity>
             </View>
 
-            <View style={{ alignItems: 'center', marginTop: 20 }}>
+            <View style={{ alignItems: 'center', marginTop: 60 }}>
                 <Image source={{ uri: profilePic }} style={{ width: 120, height: 120, borderRadius: 60 }} />
-                <Text style={{ color: 'gray', fontSize: 18, marginTop: 5 }}>
+                <Text style={{ color: 'gray', fontSize: 18, marginTop: 8, fontWeight:'bold' }}>
                     {userName} 
                 </Text>
-                <Text style={{ color: 'gray', fontSize: 16, marginTop: 5 }}>
+                <Text style={{ color: 'gray', fontSize: 16, marginTop: 8 }}>
                     {userEmail} 
                 </Text>
+                <Text style={{ color: 'gray', fontSize: 16, marginTop: 8 }}>
+                    Phone Number: {selectedPhone} 
+                </Text>
                 {dateOfBirth && (
-                    <Text style={{ color: 'gray', fontSize: 16, marginTop: 5 }}>
+                    <Text style={{ color: 'gray', fontSize: 16, marginTop: 8 }}>
                         Date of Birth: {dateOfBirth.toDateString()} 
                     </Text>
                 )}
                 {selectedConsole && (
-                    <Text style={{ color: 'gray', fontSize: 16, marginTop: 5 }}>
+                    <Text style={{ color: 'gray', fontSize: 16, marginTop: 8 }}>
                         Favourite Console: {selectedConsole} 
                     </Text>
                 )}
-            </View>
-            <View style={{ marginHorizontal: 16, marginTop: 20 }}>
-                <Text style={{ color: 'black', fontSize: 18, marginBottom: 10 }}>
-                    About me
-                </Text>
-                <Text style={{ color: 'gray', fontSize: 16, lineHeight: 24 }}>
-                    I am a passionate gamer. I love to explore new games and share my reviews on GameSPY. My favorite genres are RPG, FPS, and strategy.
-                </Text>
-            </View>
-            <View style={{ marginHorizontal: 16, marginTop: 20 }}>
-                <Text style={{ color: 'black', fontSize: 18, marginBottom: 10 }}>
-                    My games
-                </Text>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                    <Image source={{ uri: 'https://upload.wikimedia.org/wikipedia/en/8/82/007_-_Nightfire_Coverart.png' }} style={{ width: 80, height: 80, borderRadius: 10 }} />
-                    <Image source={{ uri: 'https://upload.wikimedia.org/wikipedia/en/3/30/From_Russia_with_Love_game_cover.jpg' }} style={{ width: 80, height: 80, borderRadius: 10 }} />
-                    <Image source={{ uri: 'https://upload.wikimedia.org/wikipedia/en/3/36/Blood_Stone_cover.jpg' }} style={{ width: 80, height: 80, borderRadius: 10 }} />
-                </View>
+                {country && (
+                    <Text style={{ color: 'gray', fontSize: 16, marginTop: 8 }}>
+                        Country: {country} 
+                    </Text>
+                )}
             </View>
             <TouchableOpacity onPress={handleChoosePhoto} style={{ position: 'absolute', right: 16, bottom: 16, backgroundColor: '#DE3F28', padding: 10, borderRadius: 10 }}>
                 <CameraIcon size={30} strokeWidth={2} color="white" />
             </TouchableOpacity>
             <TouchableOpacity onPress={handleSignOut} style={{ position: 'absolute', left: 16, top: 12 }}>
-                <ArrowLeftStartOnRectangleIcon style={{ color: 'black'}} />
+                <PowerIcon style={{ color: 'black'}} />
             </TouchableOpacity>
             <Text style={{ position: 'absolute', left: 16, top: 40, color: 'black', fontSize: 14 }}>Logout</Text>
         </View>
     );
 };
 
-export default Profile
+export default Profile;

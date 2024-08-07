@@ -1,20 +1,17 @@
-import React from 'react';
+import 'react-native-gesture-handler';
 import { StyleSheet, Text, View } from 'react-native';
+import AppNavigation from './navigation/appNavigation';
+
+// import { NavigationContainer } from '@react-navigation/native';
+// import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+// import HomeScreen from './screens/HomeScreen';
+// import GameStore from './screens/gameStore';
+
+// const Tab = createBottomTabNavigator();
+
 
 export default function App() {
   return (
-   <View style={styles.container}>
-    <Text>App Basics</Text>
-
-   </View>
+    <AppNavigation />
   );
 }
-const styles = StyleSheet.create({
-  container:{
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-
-  },
-});

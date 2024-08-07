@@ -1,6 +1,6 @@
 import React, { useRef, useEffect } from 'react';
 import { View, Text, TouchableOpacity, ImageBackground, StyleSheet, Animated } from 'react-native';
-
+import auth from '@react-native-firebase/auth';
 const Welcome = ({ navigation }) => {
   const fadeAnim = useRef(new Animated.Value(0)).current;
 
@@ -40,7 +40,14 @@ const Welcome = ({ navigation }) => {
         <Animated.Text style={[styles.customText, { opacity: fadeAnim }]}>GameSPY</Animated.Text>
         <TouchableOpacity
           style={styles.button}
-          onPress={() => navigation.navigate('Login')}
+            onPress={() => {
+              const user = auth().currentUser;
+              if (user) {
+                navigation.navigate('Home');
+              } else {
+                navigation.navigate('Login');
+              }
+          }}
         >
           <Text style={styles.buttonText}>Game ON</Text>
         </TouchableOpacity>

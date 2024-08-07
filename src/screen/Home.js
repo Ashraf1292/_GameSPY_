@@ -13,6 +13,9 @@ const Home = ({ navigation }) => {
     const [posts, setPosts] = useState([]);
     const [newPostContent, setNewPostContent] = useState('');
 
+    const goToPostDetail = (postId, postContent) => {
+        navigation.navigate('Post', { postId, postContent }); // Navigate to the post detail screen
+    };
     useEffect(() => {
         const fetchUserData = async () => {
             const user = auth().currentUser;
@@ -75,7 +78,7 @@ const Home = ({ navigation }) => {
     };
 
     const goToSearchPage = () => {
-        navigation.navigate('Search');
+        navigation.navigate('Games');
     };
 
     const handleSignOut = () => {
@@ -153,6 +156,7 @@ const Home = ({ navigation }) => {
 
     const renderPostItem = ({ item }) => {
         return (
+            <TouchableOpacity onPress={() => goToPostDetail(item.id, item.content, item.userProfilePicUrl, item.timestamp )}>
             <View style={styles.postContainer}>
                 <View style={styles.postHeader}>
                     <View style={styles.userInfo}>
@@ -177,6 +181,7 @@ const Home = ({ navigation }) => {
                     </TouchableOpacity>
                 </View>
             </View>
+            </TouchableOpacity>
         );
     };
 
@@ -185,9 +190,6 @@ const Home = ({ navigation }) => {
     return (
         <View style={styles.container}>
             <View style={styles.header}>
-                <TouchableOpacity onPress={openDrawer}>
-                    <Bars3CenterLeftIcon size={30} strokeWidth={2} color="black" />
-                </TouchableOpacity>
                 <Text style={styles.headerText}>GameSPY</Text>
                 <TouchableOpacity onPress={goToSearchPage}>
                     <MagnifyingGlassIcon size={30} strokeWidth={2} color="black" />
@@ -230,6 +232,7 @@ const styles = StyleSheet.create({
         color: 'black',
         fontSize: 26,
         fontFamily: 'OCR A Extended Regular',
+        paddingLeft:108,
     },
     postInputContainer: {
         flexDirection: 'row',

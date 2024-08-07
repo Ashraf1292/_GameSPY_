@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { SelectList } from 'react-native-dropdown-select-list';
 import firestore from '@react-native-firebase/firestore';
 import auth from '@react-native-firebase/auth';
+
 
 const EditProfile = () => {
   const navigation = useNavigation();
@@ -12,6 +13,8 @@ const EditProfile = () => {
   const [selectedXbox, setSelectedXbox] = useState(""); 
   const [selectedPlaystation, setSelectedPlaystation] = useState(""); 
   const [saveSuccess, setSaveSuccess] = useState(false);
+  
+
 
   const consoleOptions = [
     { key: 'pc', label: 'PC' },
@@ -133,6 +136,15 @@ const EditProfile = () => {
           <Text style={{color: 'white', fontWeight: 'bold'}}>Save</Text>
         </TouchableOpacity>
       </View>
+      <TouchableOpacity
+          style={{backgroundColor: '#225195', padding: 10, borderRadius: 5, alignItems: 'center', marginTop: 20, marginHorizontal:96}}
+            onPress={() => {
+                navigation.navigate('Country');
+              
+          }}
+        >
+          <Text style={{color: 'white', fontWeight: 'bold'}}>Select Country</Text>
+        </TouchableOpacity>
     </View>
   );
 };

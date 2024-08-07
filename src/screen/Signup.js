@@ -3,12 +3,24 @@ import { View, Text, TextInput, TouchableOpacity, ImageBackground, StyleSheet, A
 import auth from '@react-native-firebase/auth';
 import firestore from '@react-native-firebase/firestore';
 import DatePicker from 'react-native-date-picker'; 
+import { useQuery, gql } from '@apollo/client';
+
+const COUNTRY_QUERY = gql`
+    query CountryQuery{
+        countries{
+            name
+        }
+    }
+
+`
 
 const Signup = ({ navigation }) => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [username, setUsername] = useState('');
+    const [phone, setPhone] = useState('');
     const [usernameError, setUsernameError] = useState('');
+    const [phoneError, setPhoneError] = useState('');
     const [date, setDate] = useState(new Date()); 
     const [open, setOpen] = useState(false); 
 
@@ -38,7 +50,7 @@ const Signup = ({ navigation }) => {
     }, [username]);
 
     const handleSignup = () => {
-        if (email && password && username && date && !usernameError) {
+        if (email && password && username && date && phone && !usernameError && !phoneError) {
             
             auth()
                 .createUserWithEmailAndPassword(email, password)
@@ -46,7 +58,7 @@ const Signup = ({ navigation }) => {
                     const user = userCredential.user;
                     const uid = user.uid;
     
-                    storeUserDataInFirestore(uid, email, username, date); 
+                    storeUserDataInFirestore(uid, email, username, date, phone); 
 
                     
                     user.sendEmailVerification().then(() => {
@@ -69,18 +81,19 @@ const Signup = ({ navigation }) => {
                     console.error(error);
                 });
         } else {
-            Alert.alert('Error', 'Please enter email, password, a valid username, and select date of birth.');
+            Alert.alert('Error', 'Please enter email, password, a valid username, phone number, and select date of birth.');
         }
     };
     
-    const storeUserDataInFirestore = (uid, email, username, date) => {
+    const storeUserDataInFirestore = (uid, email, username, date, phone) => {
         firestore()
             .collection('users')
             .doc(uid)
             .set({
                 email: email,
                 username: username,
-                dateOfBirth: date, 
+                dateOfBirth: date,
+                phone: phone,
             })
             .then(() => {
                 console.log('User data stored in Firestore');
@@ -88,6 +101,16 @@ const Signup = ({ navigation }) => {
             .catch(error => {
                 console.error('Error storing user data: ', error);
             });
+    };
+
+    const validatePhoneNumber = (phoneNumber) => {
+        if (phoneNumber.length !== 11) {
+            setPhoneError('Phone number must be 11 digits');
+            return false;
+        } else {
+            setPhoneError('');
+            return true;
+        }
     };
 
     return (
@@ -123,7 +146,20 @@ const Signup = ({ navigation }) => {
                     {usernameError ? (
                         <Text style={styles.errorText}>{usernameError}</Text>
                     ) : null}
-                   
+                    <TextInput
+                        style={styles.input}
+                        placeholder="Phone Number"
+                        value={phone}
+                        onChangeText={(text) => {
+                            setPhone(text);
+                            validatePhoneNumber(text);
+                        }}
+                        keyboardType="phone-pad"
+                        maxLength={11}
+                    />
+                    {phoneError ? (
+                        <Text style={styles.errorText}>{phoneError}</Text>
+                    ) : null}
                     <TouchableOpacity style={styles.signupButton} onPress={() => setOpen(true)}>
                         <Text style={styles.buttonText}>Select Date of Birth</Text>
                     </TouchableOpacity>
