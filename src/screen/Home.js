@@ -14,7 +14,7 @@ const Home = ({ navigation }) => {
     const [newPostContent, setNewPostContent] = useState('');
 
     const goToPostDetail = (postId, postContent) => {
-        navigation.navigate('Post', { postId, postContent }); // Navigate to the post detail screen
+        navigation.navigate('Post', { postId, postContent }); 
     };
     useEffect(() => {
         const fetchUserData = async () => {

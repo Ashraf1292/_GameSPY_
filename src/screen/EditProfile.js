@@ -145,6 +145,7 @@ const EditProfile = () => {
         >
           <Text style={{color: 'white', fontWeight: 'bold'}}>Select Country</Text>
         </TouchableOpacity>
+        
     </View>
   );
 };

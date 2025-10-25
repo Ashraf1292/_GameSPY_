@@ -18,6 +18,7 @@ import EmailVerificationScreen from '../src/screen/EmailVerificationScreen';
 import EditProfile from '../src/screen/EditProfile';
 import Post from '../src/screen/Post';
 import Country from '../src/screen/Country';
+import Graph from '../src/screen/Graph';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -75,6 +76,7 @@ export default function AppNavigation() {
         <Stack.Screen name="EmailVerificationScreen" component={EmailVerificationScreen} />
         <Stack.Screen name="Post" component={Post} />
         <Stack.Screen name="Country" component={Country} />
+        <Stack.Screen name="Report" component={Graph} />
       </Stack.Navigator>
     </NavigationContainer>
   );

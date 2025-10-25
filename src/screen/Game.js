@@ -7,7 +7,6 @@ const YourComponent = () => {
     const [imageData, setImageData] = useState(null);
     const [predictionResult, setPredictionResult] = useState(null);
     
-
     const handleCapturePhoto = () => {
         launchCamera({}, async (response) => {
             if (!response.didCancel && response.assets && response.assets.length > 0) {
@@ -15,6 +14,7 @@ const YourComponent = () => {
                 try {
                     const imageBase64 = await convertImageToBase64(imageUri);
                     setImageData(imageBase64);
+                    setPredictionResult(null); 
                 } catch (error) {
                     console.log('Error reading image file:', error);
                 }
@@ -61,7 +61,7 @@ const YourComponent = () => {
         .then(function(response) {
             console.log('Prediction Response:', response.data);
             if (response.data && response.data.predictions && response.data.predictions.length > 0) {
-                const predictedClass = response.data.predictions[0].class; // Assuming the first prediction is the most confident
+                const predictedClass = response.data.predictions[0].class; 
                 setPredictionResult(predictedClass);
             } else {
                 console.log('No predictions found');
@@ -75,6 +75,9 @@ const YourComponent = () => {
 
     return (
         <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+            <Text style={styles.infoText}>
+               *Capture Image and click on predict image, wait until it shows the predicted class. No message will be shown if the image doesn't match any class.
+            </Text>
             <TouchableOpacity style={styles.button} onPress={handleCapturePhoto}>
                 <Text style={styles.buttonText}>Capture Photo</Text>
             </TouchableOpacity>
@@ -90,7 +93,9 @@ const YourComponent = () => {
             {predictionResult && (
                 <View>
                     <Text>Predicted Class:</Text>
-                    <Text style={{ justifyContent:'center'}}>{predictionResult}</Text>
+                    <Text style={{ justifyContent: 'center', fontSize: 16, paddingLeft: 17, color: 'black' }}>
+                        {predictionResult}
+                    </Text>
                 </View>
             )}
         </View>
@@ -98,8 +103,14 @@ const YourComponent = () => {
 };
 
 const styles = StyleSheet.create({
+    infoText: {
+        fontSize: 10,
+        textAlign: 'center',
+        marginBottom: 20,
+        color: '#333',
+    },
     button: {
-        backgroundColor: 'red',
+        backgroundColor: '#DE3F28',
         padding: 10,
         marginVertical: 10,
         borderRadius: 8,

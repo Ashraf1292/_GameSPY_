@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, Image, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
-import { PencilIcon, CameraIcon } from 'react-native-heroicons/outline';
+import { PencilIcon, CameraIcon, ChartBarSquareIcon } from 'react-native-heroicons/outline';
 import { PowerIcon } from 'react-native-heroicons/solid';
 import { launchImageLibrary } from 'react-native-image-picker';
 import auth from '@react-native-firebase/auth';
@@ -55,6 +55,10 @@ const Profile = () => {
 
     const goToEditProfile = () => {
         navigation.navigate('EditProfile');
+    };
+
+    const goToGraph = () => {
+        navigation.navigate('Report');
     };
 
     const handleChoosePhoto = () => {
@@ -153,6 +157,12 @@ const Profile = () => {
                 <PowerIcon style={{ color: 'black'}} />
             </TouchableOpacity>
             <Text style={{ position: 'absolute', left: 16, top: 40, color: 'black', fontSize: 14 }}>Logout</Text>
+            
+            <TouchableOpacity onPress={goToGraph} style={{ position: 'absolute', right: 160, top: 450 }}>
+                    <ChartBarSquareIcon size={40} strokeWidth={1} color="black" />
+                </TouchableOpacity>
+                <Text style={{ position: 'absolute', left: 137, top: 490, color: 'black', fontSize: 14 }}>Check Report</Text>
+            
         </View>
     );
 };
